@@ -59,6 +59,7 @@ const { values } = parseArgs({
     port:         { type: "string"  },
     server:       { type: "boolean", default: false },
     "no-server":  { type: "boolean", default: false },
+    verbose:      { type: "boolean", default: false },
     help:         { type: "boolean", default: false },
   },
   strict: false,
@@ -117,6 +118,8 @@ async function main() {
   // Build engine
   const engine = new InferenceEngine({ modelPath, nGpuLayers, nCtx, nThreads })
   engine._port = port  // let server.js pick it up
+
+  if (values.verbose) engine.llama.setVerbose(true)
 
   console.log(`${c.gray}Loading model…${c.reset}`)
   await engine.load()

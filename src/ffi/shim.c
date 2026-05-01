@@ -15,8 +15,17 @@
 
 // ─── Backend ────────────────────────────────────────────────────────────────
 
+static void shim_silent_log(enum ggml_log_level level, const char* text, void* user_data) {
+    (void)level; (void)text; (void)user_data;
+}
+
 void shim_backend_init(void) {
+    llama_log_set(shim_silent_log, NULL); /* silent by default */
     llama_backend_init();
+}
+
+void shim_set_verbose(bool verbose) {
+    llama_log_set(verbose ? NULL : shim_silent_log, NULL);
 }
 
 void shim_backend_free(void) {

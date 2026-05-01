@@ -63,6 +63,7 @@ const { symbols } = dlopen(shimPath, {
   shim_model_meta_val_str: { args: [FFIPtr, FFIPtr, FFIPtr, u64],           returns: i32     },
   shim_n_vocab:            { args: [FFIPtr],                                returns: i32     },
   shim_n_ctx:              { args: [FFIPtr],                                returns: i32     },
+  shim_set_verbose:        { args: [FFIBool],                               returns: FFIVoid },
 })
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -92,8 +93,9 @@ function readCStr(buf) {
 
 export class LlamaFFI {
   // ── Backend ────────────────────────────────────────────────────────────────
-  backendInit()  { symbols.shim_backend_init() }
-  backendFree()  { symbols.shim_backend_free() }
+  backendInit()         { symbols.shim_backend_init() }
+  backendFree()         { symbols.shim_backend_free() }
+  setVerbose(verbose)   { symbols.shim_set_verbose(verbose) }
 
   // ── Model ──────────────────────────────────────────────────────────────────
   loadModel(path, nGpuLayers = 0) {
