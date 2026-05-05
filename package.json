@@ -1,10 +1,15 @@
 {
   "name": "coding-agent",
-  "module": "index.js",
+  "version": "0.1.0",
   "type": "module",
   "private": true,
   "scripts": {
-    "start": "bun index.js"
+    "start": "bun index.js",
+    "llm": "bun index.js --model ~/models/qwen2.5-coder-7b-q4_k_m.gguf --gpu-layers 99",
+    "download": "hf download --help"
+  },
+  "dependencies": {
+    "llama-bun": "file:../llama-bun"
   },
   "devDependencies": {
     "@types/bun": "latest"

@@ -6,10 +6,12 @@ To install dependencies:
 bun install
 ```
 
-To run:
-
-```bash
-bun run index.js
+# silent (default)
+```sh
+bun index.js --model ~/models/qwen2.5-coder-7b-q4_k_m.gguf --gpu-layers 99
 ```
 
-This project was created using `bun init` in bun v1.3.12. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+# with llama.cpp logs
+```sh
+bun index.js --model ~/models/qwen2.5-coder-7b-q4_k_m.gguf --gpu-layers 99 --verbose
+```
