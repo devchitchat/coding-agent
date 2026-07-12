@@ -9,6 +9,7 @@
     "download": "hf download --help"
   },
   "dependencies": {
+    "@huggingface/jinja": "^0.5.9",
     "llama-bun": "file:../llama-bun"
   },
   "devDependencies": {

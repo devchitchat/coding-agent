@@ -99,14 +99,19 @@ export function createServer(engine, memory, planner, cache) {
       // ── OpenAI: POST /v1/chat/completions ─────────────────────────────────
       if (path === "/v1/chat/completions" && method === "POST") {
         const body = await req.json()
-        const { messages, stream = false, temperature, top_p, max_tokens, seed } = body
+        const { messages, tools, stream = false, temperature, top_p, max_tokens, seed } = body
         const opts = {
           temperature: temperature ?? 0.7,
           topP:        top_p       ?? 0.9,
           maxTokens:   max_tokens  ?? 2048,
           seed,
           kvCache:     cache,
+          tools,
         }
+
+        console.log("[server] ── request ──────────────────────────")
+        console.log("[server] tools:", JSON.stringify(tools ?? null, null, 2))
+        console.log("[server] messages:", JSON.stringify(messages, null, 2))
 
         if (stream) {
           return sseStream(engine.generate(messages, opts))
@@ -114,6 +119,8 @@ export function createServer(engine, memory, planner, cache) {
 
         let full = ""
         for await (const chunk of engine.generate(messages, opts)) full += chunk
+        console.log("[server] ── response ─────────────────────────")
+        console.log("[server]", full)
         return json({
           id:      "chatcmpl-" + Date.now(),
           object:  "chat.completion",
